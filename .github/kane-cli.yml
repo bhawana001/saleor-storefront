@@ -7,6 +7,6 @@ auto_continue: true
 heal: true
 parallel: 1
 app:
-  start: npm ci && npm run build && npm start   # <- how your app builds and starts
-  url: http://127.0.0.1:3000
-  timeout_seconds: 300
+  start: corepack enable && pnpm install --frozen-lockfile && pnpm build && pnpm start -p 3000
+  url: http://127.0.0.1:3000/en/default
+  timeout_seconds: 600
