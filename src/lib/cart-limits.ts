@@ -10,6 +10,6 @@ export const MAX_QUANTITY_PER_LINE = 10;
  * Returns the quantity to send to Saleor for a requested change.
  * Never below 1 and never above the per-line limit.
  */
-export function clampLineQuantity(requested: number, current: number): number {
+export function clampLineQuantity(requested: number, _current: number): number {
 	return Math.max(1, Math.min(requested, MAX_QUANTITY_PER_LINE));
 }
