@@ -11,5 +11,5 @@ export const MAX_QUANTITY_PER_LINE = 10;
  * Never below 1 and never above the per-line limit.
  */
 export function clampLineQuantity(requested: number, current: number): number {
-	return Math.max(1, Math.min(requested, current, MAX_QUANTITY_PER_LINE));
+	return Math.max(1, Math.min(requested, MAX_QUANTITY_PER_LINE));
 }
