@@ -1,0 +1,22 @@
+{
+  "start_url": {
+    "value": "http://localhost:3010/en/default",
+    "secret": false,
+    "description": "Store web homepage URL for browser tests; fill before running."
+  },
+  "product_search_term": {
+    "value": "Plimsolls",
+    "secret": false,
+    "description": "Search term for a real store product that offers selectable size and colour options."
+  },
+  "selected_size": {
+    "value": "42",
+    "secret": false,
+    "description": "Available size for that product variant."
+  },
+  "selected_colour": {
+    "value": "Ghost White",
+    "secret": false,
+    "description": "Available colour for that product variant."
+  }
+}
