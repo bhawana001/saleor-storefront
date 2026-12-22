@@ -5,7 +5,7 @@
     "description": "Store web homepage URL for browser tests; fill before running."
   },
   "product_search_term": {
-    "value": "Plimsolls",
+    "value": "Dash Force",
     "secret": false,
     "description": "Search term for a real store product that offers selectable size and colour options."
   },
@@ -15,7 +15,7 @@
     "description": "Available size for that product variant."
   },
   "selected_colour": {
-    "value": "Ghost White",
+    "value": "Sky blue",
     "secret": false,
     "description": "Available colour for that product variant."
   }
