@@ -19,6 +19,7 @@ import { CART_THUMBNAIL_IMAGE_SIZES, PRODUCT_IMAGE_QUALITY } from "@/lib/images"
 import { buildCheckoutPath } from "@paper/session-bridge";
 import type { CartContent, StorefrontPolicies } from "@/lib/content";
 import { formatContentLabel } from "@/lib/content/format-label";
+import { MAX_QUANTITY_PER_LINE, clampLineQuantity } from "@/lib/cart-limits";
 
 interface CartLine {
 	id: string;
@@ -158,9 +159,11 @@ export function CartDrawer({
 		runCartMutation(() => deleteCartLine(checkoutId, lineId));
 	};
 
-	const handleUpdateQuantity = (lineId: string, newQuantity: number) => {
-		if (!checkoutId || newQuantity < 1) return;
-		runCartMutation(() => updateCartLineQuantity(checkoutId, lineId, newQuantity));
+	const handleUpdateQuantity = (line: CartLine, requested: number) => {
+		if (!checkoutId) return;
+		const quantity = clampLineQuantity(requested, line.quantity);
+		if (quantity === line.quantity) return;
+		runCartMutation(() => updateCartLineQuantity(checkoutId, line.id, quantity));
 	};
 
 	const checkoutHref = checkoutId
@@ -326,7 +329,7 @@ export function CartDrawer({
 													<div className="flex items-center rounded-lg border border-border">
 														<button
 															type="button"
-															onClick={() => handleUpdateQuantity(line.id, line.quantity - 1)}
+															onClick={() => handleUpdateQuantity(line, line.quantity - 1)}
 															disabled={line.quantity <= 1 || isCartBusy}
 															className="p-2 transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-40"
 														>
@@ -336,8 +339,8 @@ export function CartDrawer({
 														<span className="w-8 text-center text-sm font-medium">{line.quantity}</span>
 														<button
 															type="button"
-															onClick={() => handleUpdateQuantity(line.id, line.quantity + 1)}
-															disabled={isCartBusy}
+															onClick={() => handleUpdateQuantity(line, line.quantity + 1)}
+															disabled={isCartBusy || line.quantity >= MAX_QUANTITY_PER_LINE}
 															className="p-2 transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-40"
 														>
 															<Plus className="h-3 w-3" />
